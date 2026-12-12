@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단위 변환기 — 길이·무게·넓이(평)·온도·데이터·속도 변환</title>
+<meta name="description" content="길이(mm·cm·m·km·inch·ft·yd·mile), 무게(mg·g·kg·t·oz·lb·근), 넓이(㎡·평·ha·㎢·ft²·acre), 온도(°C·°F·K), 데이터(B·KB·MB·GB·TB), 속도(m/s·km/h·mph·knot)를 한 페이지에서 바로 변환합니다. 1평=3.305785㎡ 기준. 입력값은 서버로 전송되지 않고 브라우저 안에서만 처리합니다.">
+<meta name="keywords" content="단위 변환기, 단위 변환, 평수 계산, 평 제곱미터, ㎡ 평, 인치 센티미터, 파운드 킬로그램, 화씨 섭씨, 데이터 용량 계산, KB MB GB, 노트 속도, 근 무게">
+<meta name="author" content="디지털 꿀팁 연구소 (Digital Tips Lab)">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://k5w97d6dgb-dot.github.io/unit-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="단위 변환기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="단위 변환기 — 길이·무게·넓이(평)·온도·데이터·속도 변환">
+<meta property="og:description" content="평↔㎡, 인치↔cm, 파운드↔kg, 화씨↔섭씨, KB↔MB까지 6종 단위를 한 페이지에서. 100% 브라우저 로컬 처리, 회원가입 없이 무료.">
+<meta property="og:url" content="https://k5w97d6dgb-dot.github.io/unit-converter/">
+<meta property="og:image" content="https://k5w97d6dgb-dot.github.io/unit-converter/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="단위 변환기 — 길이·무게·넓이·온도·데이터·속도">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="단위 변환기 — 길이·무게·넓이(평)·온도·데이터·속도 변환">
+<meta name="twitter:description" content="평↔㎡, 인치↔cm, 파운드↔kg, 화씨↔섭씨, KB↔MB까지 6종 단위를 한 페이지에서. 100% 브라우저 로컬 처리.">
+<meta name="twitter:image" content="https://k5w97d6dgb-dot.github.io/unit-converter/og-image.png">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='70' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white' text-anchor='middle'%3E%E2%86%94%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "단위 변환기",
+  "url": "https://k5w97d6dgb-dot.github.io/unit-converter/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "inLanguage": "ko",
+  "description": "길이·무게·넓이(평)·온도·데이터 용량·속도 6종 단위를 브라우저에서 바로 변환하는 무료 도구. 1평=400/121㎡ 기준, 데이터는 2진(1,024)과 10진(1,000) 선택.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "길이: mm·cm·m·km·inch·ft·yd·mile",
+    "무게: mg·g·kg·t·oz·lb·근(600g)",
+    "넓이: ㎡·평·ha·㎢·ft²·acre (1평 = 3.305785㎡)",
+    "온도: 섭씨·화씨·켈빈",
+    "데이터 용량: B·KB·MB·GB·TB, 2진(1,024)과 10진(1,000) 전환",
+    "속도: m/s·km/h·mph·knot",
+    "같은 값을 모든 단위로 한 번에 보기",
+    "100% 브라우저 로컬 처리"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "평을 제곱미터(㎡)로 바꾸는 정확한 기준은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1평 = 400/121㎡ ≈ 3.305785㎡입니다. 반대로 1㎡ = 0.3025평입니다. 예를 들어 아파트 전용면적 84㎡는 84 × 0.3025 = 약 25.4평입니다. 이 도구는 반올림한 3.305785 대신 400/121을 그대로 계산해 오차를 줄입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "1근은 몇 그램인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 고기 1근을 600g으로 계산합니다. 다만 채소·건고추 등은 400g을 1근으로 부르는 경우가 있어 시장·품목·지역에 따라 다를 수 있습니다. 실제 거래에서는 파는 곳의 기준을 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "KB와 KiB, 1,024와 1,000 중 무엇이 맞나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "둘 다 쓰입니다. 윈도우는 1KB를 1,024B로 표시하고, 저장장치 제조사와 국제단위계(SI)는 1kB를 1,000B로 씁니다. 이 도구는 2진(1,024)과 10진(1,000)을 직접 골라 계산할 수 있습니다. 같은 500GB SSD가 윈도우에서 약 465GB로 보이는 이유도 이 차이입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "섭씨·화씨·켈빈 변환 공식은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "화씨 = 섭씨 × 9 ÷ 5 + 32, 켈빈 = 섭씨 + 273.15입니다. 물이 어는 0°C는 32°F이자 273.15K이고, 100°C는 212°F입니다. 온도는 곱하기만으로 바뀌지 않아 다른 단위와 계산 방식이 다릅니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "노트(knot)는 어떤 단위인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1노트는 1시간에 1해리(1,852m)를 가는 속도입니다. m/s로 바꾸면 1,852 ÷ 3,600 ≈ 0.5144m/s, km/h로 바꾸면 약 1.852km/h입니다. 배·항공기 속도에 씁니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "결과 값의 소수 자릿수는 어떻게 표시되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "최대 10자리 유효숫자로 표시하고 끝의 0은 지웁니다. 값이 아주 크거나 작으면(1조 이상, 0.000001 미만) 지수 표기를 씁니다. 1인치=25.4mm, 1피트=0.3048m처럼 국제협약으로 정해진 정의값을 그대로 사용합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 값이 서버로 전송되거나 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 변환은 브라우저 자바스크립트로만 처리하며 서버 전송·저장이 없습니다. 쿠키나 로컬 저장소에도 아무것도 남기지 않고, 새로고침하면 입력값이 사라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "휴대폰에서도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 모바일 브라우저에서도 화면 폭에 맞춰 동작합니다. 앱 설치나 회원가입은 필요 없습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#converter">변환기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="단위 변환기 홈">
+      <span class="brand-mark" aria-hidden="true">↔</span>
+      <span class="brand-text">디지털 꿀팁 연구소</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 섹션">
+      <a href="#converter">변환기</a>
+      <a href="#guide">사용법</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="다크 모드로 전환" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="trust-badge"><span class="dot" aria-hidden="true"></span>서버 전송 없이 브라우저 안에서만 로컬 처리</p>
+      <h1>길이 · 무게 · 넓이 · 온도<br>단위 변환을 한 페이지에서</h1>
+      <p class="hero-lead">평↔㎡, 인치↔cm, 파운드↔kg, 화씨↔섭씨, KB↔MB까지 — 변환기 찾아 헤매지 말고 여기서 바로 확인하세요. 설치·회원가입 없이 무료이고, 입력한 값은 어디에도 저장되지 않습니다.</p>
+    </div>
+  </section>
+
+  <section id="converter" class="converter">
+    <div class="wrap">
+      <div class="cat-chips" role="group" aria-label="단위 종류 선택">
+        <button type="button" class="cat-chip" data-cat="length" aria-pressed="true">길이</button>
+        <button type="button" class="cat-chip" data-cat="weight" aria-pressed="false">무게</button>
+        <button type="button" class="cat-chip" data-cat="area" aria-pressed="false">넓이</button>
+        <button type="button" class="cat-chip" data-cat="temperature" aria-pressed="false">온도</button>
+        <button type="button" class="cat-chip" data-cat="data" aria-pressed="false">데이터</button>
+        <button type="button" class="cat-chip" data-cat="speed" aria-pressed="false">속도</button>
+      </div>
+
+      <div class="conv-layout">
+        <article class="calc-card conv-card">
+          <h2 class="calc-title">단위 변환</h2>
+          <p class="calc-desc">값을 입력하면 위아래 단위로 즉시 바뀝니다. 쉼표가 들어간 숫자도 그대로 붙여 넣으면 됩니다.</p>
+
+          <div class="conv-fields">
+            <label class="field">
+              <span class="field-label">변환할 값</span>
+              <input type="text" id="convValue" class="input" inputmode="decimal" value="1" autocomplete="off" placeholder="예: 25">
+            </label>
+            <label class="field">
+              <span class="field-label">변환 전 단위</span>
+              <select id="fromUnit" class="select"></select>
+            </label>
+            <div class="conv-swap">
+              <button type="button" id="swapBtn" class="btn-ghost" aria-label="변환 전후 단위 바꾸기">⇅ 단위 바꾸기</button>
+            </div>
+            <label class="field">
+              <span class="field-label">변환 후 단위</span>
+              <select id="toUnit" class="select"></select>
+            </label>
+            <label class="field" id="dataBaseWrap" hidden>
+              <span class="field-label">데이터 기준</span>
+              <select id="dataBase" class="select">
+                <option value="1024">2진 · 1KB = 1,024B</option>
+                <option value="1000">10진 · 1kB = 1,000B</option>
+              </select>
+            </label>
+          </div>
+
+          <output class="calc-result" id="convResult" aria-live="polite" for="convValue fromUnit toUnit">값을 입력하면 바로 변환됩니다</output>
+          <p class="hint" id="catNote"></p>
+        </article>
+
+        <article class="calc-card table-card">
+          <h2 class="calc-title">같은 값을 모든 단위로</h2>
+          <p class="calc-desc">입력한 값을 현재 종류의 모든 단위로 한 번에 보여 줍니다.</p>
+          <div class="table-scroll">
+            <table class="conv-table">
+              <caption class="visually-hidden">입력한 값의 전체 단위 환산표</caption>
+              <thead>
+                <tr><th scope="col">단위</th><th scope="col">값</th></tr>
+              </thead>
+              <tbody id="convTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="standards" class="standards">
+    <div class="wrap">
+      <h2>계산에 쓰는 기준값</h2>
+      <p class="standards-lead">외우기 어려운 값은 아래 정의값을 그대로 계산에 씁니다. 반올림한 근사치가 아니라 정의값이라, 같은 단위끼리는 왕복 변환해도 값이 돌아옵니다.</p>
+      <div class="standards-grid">
+        <article class="std-card">
+          <h3>길이</h3>
+          <ul>
+            <li>1인치(inch) = 25.4mm</li>
+            <li>1피트(ft) = 12인치 = 0.3048m</li>
+            <li>1야드(yd) = 3피트 = 0.9144m</li>
+            <li>1마일(mile) = 1,609.344m</li>
+          </ul>
+        </article>
+        <article class="std-card">
+          <h3>무게</h3>
+          <ul>
+            <li>1온스(oz) = 28.349523125g</li>
+            <li>1파운드(lb) = 16온스 = 0.45359237kg</li>
+            <li>1톤(t) = 1,000kg</li>
+            <li>1근 = 600g (고기 기준)</li>
+          </ul>
+        </article>
+        <article class="std-card">
+          <h3>넓이</h3>
+          <ul>
+            <li>1평 = 400/121㎡ ≈ 3.305785㎡</li>
+            <li>1㎡ = 0.3025평</li>
+            <li>1에이커 = 4,046.8564224㎡</li>
+            <li>1헥타르(ha) = 10,000㎡</li>
+          </ul>
+        </article>
+        <article class="std-card">
+          <h3>온도</h3>
+          <ul>
+            <li>0°C = 32°F = 273.15K</li>
+            <li>100°C = 212°F</li>
+            <li>°F = °C × 9 ÷ 5 + 32</li>
+            <li>K = °C + 273.15</li>
+          </ul>
+        </article>
+        <article class="std-card">
+          <h3>데이터</h3>
+          <ul>
+            <li>2진: 1KB = 1,024B</li>
+            <li>10진: 1kB = 1,000B</li>
+            <li>1TB = 1,024GB (2진 기준)</li>
+            <li>윈도우는 2진, 저장장치 표기는 대개 10진</li>
+          </ul>
+        </article>
+        <article class="std-card">
+          <h3>속도</h3>
+          <ul>
+            <li>1m/s = 3.6km/h</li>
+            <li>1mph = 0.44704m/s</li>
+            <li>1해리 = 1,852m</li>
+            <li>1노트 = 1,852m/h ≈ 0.5144m/s</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="howto">
+    <div class="wrap">
+      <h2>사용법</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>단위 종류 고르기</h3>
+          <p>길이 · 무게 · 넓이 · 온도 · 데이터 · 속도 중 하나를 누릅니다. 종류를 바꾸면 자주 쓰는 단위가 자동으로 선택됩니다.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>값과 단위 입력</h3>
+          <p>변환할 값과 앞뒤 단위를 고릅니다. 계산 버튼 없이 입력하는 즉시 결과가 바뀝니다.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>단위 바꾸기</h3>
+          <p>⇅ 버튼을 누르면 앞뒤 단위가 뒤집힙니다. 반대 방향으로 확인할 때 값을 다시 넣지 않아도 됩니다.</p>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <h3>전체 단위로 비교</h3>
+          <p>오른쪽 표에서 같은 값이 모든 단위로 얼마인지 한 번에 봅니다. 데이터는 2진(1,024)과 10진(1,000)을 골라 계산합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>평을 제곱미터(㎡)로 바꾸는 정확한 기준은 무엇인가요?</summary>
+        <p>1평 = 400/121㎡ ≈ 3.305785㎡입니다. 반대로 1㎡ = 0.3025평입니다. 예를 들어 아파트 전용면적 84㎡는 84 × 0.3025 = 약 25.4평입니다. 이 도구는 반올림한 3.305785 대신 400/121을 그대로 계산해 오차를 줄입니다.</p>
+      </details>
+      <details>
+        <summary>1근은 몇 그램인가요?</summary>
+        <p>이 도구는 고기 1근을 600g으로 계산합니다. 다만 채소·건고추 등은 400g을 1근으로 부르는 경우가 있어 시장·품목·지역에 따라 다를 수 있습니다. 실제 거래에서는 파는 곳의 기준을 확인하세요.</p>
+      </details>
+      <details>
+        <summary>KB와 KiB, 1,024와 1,000 중 무엇이 맞나요?</summary>
+        <p>둘 다 쓰입니다. 윈도우는 1KB를 1,024B로 표시하고, 저장장치 제조사와 국제단위계(SI)는 1kB를 1,000B로 씁니다. 이 도구는 2진(1,024)과 10진(1,000)을 직접 골라 계산할 수 있습니다. 같은 500GB SSD가 윈도우에서 약 465GB로 보이는 이유도 이 차이입니다.</p>
+      </details>
+      <details>
+        <summary>섭씨·화씨·켈빈 변환 공식은 무엇인가요?</summary>
+        <p>화씨 = 섭씨 × 9 ÷ 5 + 32, 켈빈 = 섭씨 + 273.15입니다. 물이 어는 0°C는 32°F이자 273.15K이고, 100°C는 212°F입니다. 온도는 곱하기만으로 바뀌지 않아 다른 단위와 계산 방식이 다릅니다.</p>
+      </details>
+      <details>
+        <summary>노트(knot)는 어떤 단위인가요?</summary>
+        <p>1노트는 1시간에 1해리(1,852m)를 가는 속도입니다. m/s로 바꾸면 1,852 ÷ 3,600 ≈ 0.5144m/s, km/h로 바꾸면 약 1.852km/h입니다. 배·항공기 속도에 씁니다.</p>
+      </details>
+      <details>
+        <summary>결과 값의 소수 자릿수는 어떻게 표시되나요?</summary>
+        <p>최대 10자리 유효숫자로 표시하고 끝의 0은 지웁니다. 값이 아주 크거나 작으면(1조 이상, 0.000001 미만) 지수 표기를 씁니다. 1인치=25.4mm, 1피트=0.3048m처럼 국제협약으로 정해진 정의값을 그대로 사용합니다.</p>
+      </details>
+      <details>
+        <summary>입력한 값이 서버로 전송되거나 저장되나요?</summary>
+        <p>아니요. 모든 변환은 브라우저 자바스크립트로만 처리하며 서버 전송·저장이 없습니다. 쿠키나 로컬 저장소에도 아무것도 남기지 않고, 새로고침하면 입력값이 사라집니다.</p>
+      </details>
+      <details>
+        <summary>휴대폰에서도 쓸 수 있나요?</summary>
+        <p>네. 모바일 브라우저에서도 화면 폭에 맞춰 동작합니다. 앱 설치나 회원가입은 필요 없습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="more-tools" aria-labelledby="moreToolsTitle">
+    <div class="wrap">
+      <h2 id="moreToolsTitle">디지털 꿀팁 연구소 다른 무료 도구</h2>
+      <p class="more-tools-lead">설치·회원가입 없이 브라우저에서 바로 쓰는 도구입니다. 입력한 내용은 서버로 보내지 않습니다.</p>
+      <ul class="tool-cards">
+        <li>
+          <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/pdf-tools/">
+            <span class="tool-mark" aria-hidden="true">PDF</span>
+            <span class="tool-name">PDF 도구</span>
+            <span class="tool-desc">합치기 · 분할·페이지 추출 · 이미지↔PDF</span>
+          </a>
+        </li>
+        <li>
+          <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/image-tools/">
+            <span class="tool-mark" aria-hidden="true">IMG</span>
+            <span class="tool-name">이미지 도구</span>
+            <span class="tool-desc">용량 줄이기 · 리사이즈 · WebP/JPG/PNG 변환</span>
+          </a>
+        </li>
+        <li>
+          <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/text-counter/">
+            <span class="tool-mark" aria-hidden="true">123</span>
+            <span class="tool-name">글자수 계산기</span>
+            <span class="tool-desc">글자수·바이트(UTF-8·EUC-KR·NEIS) 계산</span>
+          </a>
+        </li>
+        <li>
+          <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/qr-maker/">
+            <span class="tool-mark" aria-hidden="true">QR</span>
+            <span class="tool-name">QR 메이커</span>
+            <span class="tool-desc">Wi-Fi · URL · 텍스트 QR 생성, SVG/PNG 저장</span>
+          </a>
+        </li>
+        <li>
+          <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/password-gen/">
+            <span class="tool-mark" aria-hidden="true">#</span>
+            <span class="tool-name">비밀번호 생성기</span>
+            <span class="tool-desc">비밀번호·패스프레이즈·PIN 생성과 강도 검사</span>
+          </a>
+        </li>
+        <li>
+          <a class="tool-card" href="https://k5w97d6dgb-dot.github.io/unit-calc/">
+            <span class="tool-mark" aria-hidden="true">%</span>
+            <span class="tool-name">퍼센트·날짜·급여 계산기</span>
+            <span class="tool-desc">할인·증감률 · D-day · 시급↔연봉 환산</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="trust-badge small"><span class="dot" aria-hidden="true"></span>서버 전송 없이 브라우저 안에서만 로컬 처리</span>
+    <p class="footer-links">
+      <a href="#converter">단위 변환</a> · <a href="#standards">기준값</a> · <a href="#guide">사용법</a> · <a href="#faq">FAQ</a>
+    </p>
+    <p class="footer-note">© <span id="year">2026</span> 디지털 꿀팁 연구소 (Digital Tips Lab) · 서버 없이 브라우저에서 직접 처리합니다</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
